@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "primitive_menagerie:camouflage_dye",
+    "minecraft:leather_helmet"
+  ],
+  "result": {
+    "id": "primitive_menagerie:camouflage_helmet",
+    "count": 1
+  }
+}
