@@ -1,0 +1,36 @@
+Primitive Menagerie
+===================
+
+Primitive Menagerie is a port (Adaptation) of Primitive Mobs (Minecraft 1.12.2, version 1.2.3) to NeoForge (Minecraft 1.21.1, 26.1.2, 26.2 and 26.3).
+The original work has been modified.
+Licensed under the Creative Commons Attribution-NonCommercial 3.0 Unported license (see LICENSE).
+Non-commercial use only.
+
+Original work
+-------------
+Primitive Mobs - Copyright Daveyx0.
+Original author: Daveyx0.
+Original project page: https://www.curseforge.com/minecraft/mc-mods/primitive-mobs
+
+Credits given by the original mod
+---------------------------------
+- KodaichiZero: spider family, creeper models (KodasCreepers) and brain slime models.
+- Gibea: traveling merchant model.
+- TehPhailed: blazing juggernaut model.
+- Choonster: 1.12 code reference.
+
+Replaced models and textures
+----------------------------
+The geometry and textures of the traveling merchant, the blazing juggernaut, the brain slime, the rocket, festive
+and support creepers and the spider family (including spider_eyes) are new work made for Primitive Menagerie. They
+replace the contributor models and textures listed above; those credits are kept as given by the original mod.
+The geometry and textures of the goblin, the trollager, the yeti, the harpy, the flame spewer and the void eye
+(including its beams) are also new work made for Primitive Menagerie. They replace those of the original mod.
+The same applies to the geometry and textures of the chameleon, the dodo, the filch lizard, the lily lurker, the grove
+sprite, the mimic, the lost miner, the sheepman and the skeleton warrior, to the texture of the treasure slime and to
+the item textures of the dodo egg, the raw and cooked dodo, the mystery eggs, the spider egg and its shell, the mimic
+orb, the camouflage dye, the wonder sap and the goblin mace.
+The texture of the bewitched tome and the item textures of the 26 spawn eggs are also new work made for Primitive Menagerie.
+Part names, pivots and animation code still come from the original mod or from vanilla Minecraft.
+
+This port is not affiliated with, sponsored by or endorsed by the original author.

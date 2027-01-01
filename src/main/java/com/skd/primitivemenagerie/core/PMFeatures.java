@@ -1,0 +1,31 @@
+// Port of Primitive Mobs by Daveyx0 (CC BY-NC 3.0). The original work has been modified (ported to Minecraft Forge 26.1.2).
+package com.skd.primitivemenagerie.core;
+
+import com.skd.primitivemenagerie.world.gen.MimicChestFeature;
+
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.level.levelgen.feature.Feature;
+import net.minecraftforge.registries.RegistryObject;
+import net.minecraftforge.registries.DeferredRegister;
+
+/**
+ * Feature registry of the mod, replacing the original {@code PrimitiveMobsMapGen} world generator.
+ * In 26.2 the feature itself is registered in the {@code worldgen/feature} registry and the
+ * configured feature lives in {@code data/primitive_menagerie/worldgen/configured_feature/}.
+ *
+ * @author Daveyx0
+ */
+public final class PMFeatures {
+
+    public static final DeferredRegister<Feature<?>> FEATURES =
+            DeferredRegister.create(Registries.FEATURE, PMReference.MODID);
+
+    /** Places a marker mimic chest on a cave floor. */
+    public static final RegistryObject<Feature<?>> MIMIC_CHEST =
+            FEATURES.register("mimic_chest", MimicChestFeature::new);
+
+    private PMFeatures() {}
+
+    /** Forces class initialisation so the deferred entries above are created. */
+    public static void register() {}
+}
