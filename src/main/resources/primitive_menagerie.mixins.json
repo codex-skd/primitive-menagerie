@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "package": "com.skd.primitivemenagerie.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "minVersion": "0.8",
+  "mixins": [
+    "MobTargetMixin",
+    "LivingEntityFallMixin",
+    "EntityStopRidingMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

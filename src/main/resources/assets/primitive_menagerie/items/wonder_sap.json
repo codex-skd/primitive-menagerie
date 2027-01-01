@@ -1,0 +1,11 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "primitive_menagerie:item/wonder_sap",
+    "tints": [
+      {
+        "type": "primitive_menagerie:sap"
+      }
+    ]
+  }
+}
