@@ -1,0 +1,9 @@
+{
+  "amount": 2,
+  "allow_duplicates": false,
+  "trades": [
+    "primitive_menagerie:miner/1/trade_1",
+    "primitive_menagerie:miner/1/trade_2",
+    "primitive_menagerie:miner/1/trade_3"
+  ]
+}
