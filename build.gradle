@@ -1,0 +1,105 @@
+plugins {
+    id 'net.fabricmc.fabric-loom-remap' version "${loom_version}"
+    id 'maven-publish'
+}
+
+version = project.mod_version
+group = project.mod_group_id
+
+base {
+    archivesName = "${mod_id}-${minecraft_version}-fabric-${loader_version}"
+}
+
+loom {
+    mods {
+        "primitive_menagerie" {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+sourceSets.main.java {
+    // NeoForge GameTest registration is not ported to Fabric.
+    exclude 'com/skd/primitivemenagerie/gametest/**'
+}
+
+sourceSets.main.resources {
+    srcDir 'src/generated/resources'
+
+    exclude '.cache'
+    exclude '**/.cache/**'
+    exclude '**/*.bbmodel'
+    exclude 'templates/**'
+    // NeoForge metadata and data are obsolete on Fabric: kept in the tree, never shipped.
+    exclude 'META-INF/mods.toml'
+    exclude 'META-INF/neoforge.mods.toml'
+    exclude 'META-INF/accesstransformer.cfg'
+    exclude 'data/primitive_menagerie/neoforge/**'
+    exclude 'data/primitive_menagerie/forge/**'
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    mappings loom.officialMojangMappings()
+    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+
+    // Mobweave Core is a REQUIRED runtime dependency (declared in fabric.mod.json); never bundled.
+    modCompileOnly files("libs/mobweave_core-1.21.1-fabric-0.19.5-0.0.0-beta.2.jar")
+    modLocalRuntime files("libs/mobweave_core-1.21.1-fabric-0.19.5-0.0.0-beta.2.jar")
+}
+
+processResources {
+    inputs.property "version", project.version
+
+    filesMatching("fabric.mod.json") {
+        expand "version": project.version
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    it.options.release = 21
+    it.options.encoding = 'UTF-8'
+}
+
+java {
+    withSourcesJar()
+
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+    toolchain.languageVersion = JavaLanguageVersion.of(21)
+}
+
+tasks.withType(Jar).configureEach {
+    manifest {
+        attributes([
+                'Specification-Title'     : mod_id,
+                'Specification-Vendor'    : mod_authors,
+                'Specification-Version'   : project.version,
+                'Implementation-Title'    : project.name,
+                'Implementation-Version'  : project.jar.archiveVersion,
+                'Implementation-Vendor'   : mod_authors,
+                'Implementation-Timestamp': new Date().format("yyyy-MM-dd'T'HH:mm:ssZ"),
+        ])
+    }
+}
+
+// Bundle the CC BY-NC 3.0 license and the attribution notice (Primitive Mobs, Daveyx0) into the jar.
+tasks.named('jar', Jar) {
+    from(rootProject.file('LICENSE'))
+    from(rootProject.file('NOTICE'))
+}
+
+publishing {
+    publications {
+        create("mavenJava", MavenPublication) {
+            from components.java
+        }
+    }
+
+    repositories {
+        maven {
+            url "file://${project.projectDir}/repo"
+        }
+    }
+}

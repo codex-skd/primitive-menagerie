@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "id": "primitive_menagerie",
+  "version": "${version}",
+  "name": "Primitive Menagerie",
+  "description": "A menagerie of familiar, sometimes goofy creatures: skeleton warriors, haunted tools, support creepers, treasure slimes, mimics, goblins, yetis and many more. A port of Primitive Mobs by Daveyx0.",
+  "authors": [
+    "Stalking Dragons",
+    "Daveyx0 (original Primitive Mobs)"
+  ],
+  "contributors": [
+    "KodaichiZero (original models, since replaced: spider family, creepers, brain slime)",
+    "Gibea (original model, since replaced: traveling merchant)",
+    "TehPhailed (original model, since replaced: blazing juggernaut)"
+  ],
+  "contact": {
+    "issues": "https://gitlab.com/stalking-dragons/minecraft/primitive-menagerie/issues",
+    "sources": "https://gitlab.com/stalking-dragons/minecraft/primitive-menagerie"
+  },
+  "license": "CC-BY-NC-3.0",
+  "icon": "icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.skd.primitivemenagerie.PrimitiveMenagerie"
+    ],
+    "client": [
+      "com.skd.primitivemenagerie.client.PMClientSetup"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "fabric-api": "*",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "mobweave_core": ">=0.0.0-beta.2"
+  },
+  "custom": {
+    "credits": "Port of Primitive Mobs (CC BY-NC 3.0) by Daveyx0. Original models by KodaichiZero (spider family, creepers, brain slime), Gibea (traveling merchant) and TehPhailed (blazing juggernaut), as credited by the original; since replaced with new models and textures made for Primitive Menagerie. The original work has been modified (ported to Fabric). Port by Stalking Dragons."
+  },
+  "mixins": [
+    "primitive_menagerie.mixins.json"
+  ]
+}
