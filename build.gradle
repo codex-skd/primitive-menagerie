@@ -1,0 +1,144 @@
+// MinecraftForge 26.2 workspace of Primitive Menagerie.
+// Minimal ForgeGradle 7 setup; see the MinecraftForge MDK examples for complex cases.
+plugins {
+    id 'java-library'
+    id 'maven-publish'
+    id 'net.minecraftforge.gradle' version '[7.0.17,8)'
+}
+
+tasks.named('wrapper', Wrapper).configure {
+    distributionType = Wrapper.DistributionType.BIN
+}
+
+version = mod_version
+group = mod_group_id
+
+// Generated resources (kept from the NeoForge build) live under src/generated/resources.
+sourceSets.main.resources {
+    srcDir('src/generated/resources')
+    exclude("**/*.bbmodel")
+}
+
+// The NeoForge 26.2 GameTest classes rely on NeoForge's RegisterGameTestsEvent, which does not exist
+// in Forge 26.2. Kept in the tree for reference but excluded from compilation (see the port report).
+sourceSets.main.java {
+    exclude 'com/skd/primitivemenagerie/gametest/**'
+}
+
+base {
+    archivesName = "${mod_id}-${minecraft_version}-${mod_framework}-${forge_version}"
+}
+
+// Mojang ships Java 25 to end users in 26.1+, so the mod targets Java 25.
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+
+java {
+    withSourcesJar()
+}
+
+minecraft {
+    // Forge 26.x resolves Mojang official mappings; keep them identical to the NeoForge sibling.
+    mappings channel: 'official', version: minecraft_version
+
+    runs {
+        configureEach {
+            workingDir = layout.projectDirectory.dir('run')
+
+            systemProperty 'eventbus.api.strictRuntimeChecks', 'true'
+            systemProperty 'forge.enabledGameTestNamespaces', mod_id
+            systemProperty 'forge.logging.markers', 'REGISTRIES'
+        }
+
+        register('client')
+
+        register('server') {
+            args '--nogui'
+        }
+
+        register('gameTestServer')
+
+        register('data') {
+            args '--mod', mod_id, '--all', '--output', file('src/generated/resources/').getAbsolutePath(),
+                    '--existing', file('src/main/resources/').getAbsolutePath()
+        }
+    }
+}
+
+repositories {
+    // Local jars declared through the file dependencies below.
+    flatDir {
+        dir('libs')
+    }
+    minecraft.mavenizer(it)
+    maven fg.forgeMaven
+    maven fg.minecraftLibsMaven
+    mavenCentral()
+}
+
+
+def forgeDependency = minecraft.dependency("net.minecraftforge:forge:${minecraft_version}-${forge_version}")
+
+dependencies {
+    implementation forgeDependency
+    annotationProcessor 'net.minecraftforge:eventbus-validator:7.0.6'
+
+    // Mobweave Core is a REQUIRED runtime dependency (declared in mods.toml); never bundled.
+    compileOnly files("libs/mobweave_core-26.2-forge-65.1.4-0.0.0-beta.2.jar")
+    runtimeOnly files("libs/mobweave_core-26.2-forge-65.1.4-0.0.0-beta.2.jar")
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+// Expand all declared replacement properties in the mod metadata.
+tasks.withType(ProcessResources).configureEach {
+    var replaceProperties = [
+            minecraft_version      : minecraft_version,
+            minecraft_version_range: minecraft_version_range,
+            forge_version          : forge_version,
+            forge_version_range    : forge_version_range,
+            loader_version_range   : loader_version_range,
+            mod_id                 : mod_id,
+            mod_name               : mod_name,
+            mod_license            : mod_license,
+            mod_authors            : mod_authors,
+            mod_description        : mod_description,
+            mod_version            : mod_version,
+    ]
+    inputs.properties replaceProperties
+
+    filesMatching(['META-INF/mods.toml']) {
+        expand replaceProperties
+    }
+}
+
+tasks.withType(Jar).configureEach {
+    manifest {
+        attributes([
+                'Specification-Title'     : mod_id,
+                'Specification-Vendor'    : mod_authors,
+                'Specification-Version'   : project.version,
+                'Implementation-Title'    : project.name,
+                'Implementation-Version'  : project.jar.archiveVersion,
+                'Implementation-Vendor'   : mod_authors,
+                'Implementation-Timestamp': new Date().format("yyyy-MM-dd'T'HH:mm:ssZ"),
+        ])
+    }
+    // Bundle the CC BY-NC 3.0 license and the attribution notice (Primitive Mobs, Daveyx0) into every artifact.
+    from(rootProject.file('LICENSE'))
+    from(rootProject.file('NOTICE'))
+}
+
+publishing {
+    publications {
+        register('mavenJava', MavenPublication) {
+            from components.java
+        }
+    }
+    repositories {
+        maven {
+            url "file://${project.projectDir}/repo"
+        }
+    }
+}

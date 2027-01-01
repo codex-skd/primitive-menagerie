@@ -1,0 +1,35 @@
+// Port of Primitive Mobs by Daveyx0 (CC BY-NC 3.0). The original work has been modified (ported to Minecraft Forge 26.2).
+package com.skd.primitivemenagerie.core;
+
+import com.skd.primitivemenagerie.crafting.CamouflageToggleRecipe;
+import com.skd.primitivemenagerie.crafting.WonderSapRecipe;
+
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraft.world.item.crafting.RecipeSerializer;
+import net.minecraftforge.registries.RegistryObject;
+import net.minecraftforge.registries.DeferredRegister;
+
+/**
+ * Recipe serializer registry of the mod, replacing the original
+ * {@code PrimitiveMobsRecipes}/{@code _factories.json} pair with the deferred registry.
+ *
+ * @author Daveyx0
+ */
+public final class PMRecipes {
+
+    public static final DeferredRegister<RecipeSerializer<?>> SERIALIZERS =
+            DeferredRegister.create(ForgeRegistries.RECIPE_SERIALIZERS, PMReference.MODID);
+
+    /** Toggles the automatic camouflage of a camouflage armor piece. */
+    public static final RegistryObject<RecipeSerializer<CamouflageToggleRecipe>> CAMOUFLAGE_TOGGLE =
+            SERIALIZERS.register("camouflage_toggle", () -> CamouflageToggleRecipe.SERIALIZER);
+
+    /** Converts a wonder sap back into the log it was taken from. */
+    public static final RegistryObject<RecipeSerializer<WonderSapRecipe>> WONDERSAP_CONVERT =
+            SERIALIZERS.register("wondersap_convert", () -> WonderSapRecipe.SERIALIZER);
+
+    private PMRecipes() {}
+
+    /** Forces class initialisation so the deferred entries above are created. */
+    public static void register() {}
+}
