@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "primitive_menagerie:camouflage_dye",
+    "minecraft:leather_chestplate"
+  ],
+  "result": {
+    "id": "primitive_menagerie:camouflage_chestplate",
+    "count": 1
+  }
+}

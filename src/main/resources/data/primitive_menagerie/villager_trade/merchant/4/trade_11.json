@@ -1,0 +1,18 @@
+{
+  "wants": {
+    "id": "minecraft:tipped_arrow",
+    "count": 10
+  },
+  "gives": {
+    "id": "minecraft:tipped_arrow",
+    "count": 10,
+    "components": {
+      "minecraft:potion_contents": {
+        "potion": "minecraft:poison"
+      }
+    }
+  },
+  "max_uses": 12,
+  "xp": 5,
+  "reputation_discount": 0.05
+}
