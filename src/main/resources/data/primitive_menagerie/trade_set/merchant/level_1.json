@@ -1,0 +1,14 @@
+{
+  "amount": 2,
+  "allow_duplicates": false,
+  "trades": [
+    "primitive_menagerie:merchant/1/trade_1",
+    "primitive_menagerie:merchant/1/trade_2",
+    "primitive_menagerie:merchant/1/trade_3",
+    "primitive_menagerie:merchant/1/trade_4",
+    "primitive_menagerie:merchant/1/trade_5",
+    "primitive_menagerie:merchant/1/trade_6",
+    "primitive_menagerie:merchant/1/trade_7",
+    "primitive_menagerie:merchant/1/trade_8"
+  ]
+}
