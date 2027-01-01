@@ -1,0 +1,50 @@
+// Port of Primitive Mobs by Daveyx0 (CC BY-NC 3.0). The original work has been modified (ported to NeoForge 1.21.1).
+package com.skd.primitivemenagerie.client.renderer.layer;
+
+import com.mojang.blaze3d.vertex.PoseStack;
+
+import com.skd.primitivemenagerie.client.models.ModelGroveSprite;
+import com.skd.primitivemenagerie.client.models.PMModelLayers;
+import com.skd.primitivemenagerie.client.renderer.PMRenderStateData;
+import com.skd.primitivemenagerie.core.PMReference;
+import com.skd.primitivemenagerie.entity.passive.GroveSprite;
+
+import net.minecraft.client.model.geom.EntityModelSet;
+import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.entity.LivingEntityRenderer;
+import net.minecraft.client.renderer.entity.RenderLayerParent;
+import net.minecraft.client.renderer.entity.layers.RenderLayer;
+import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+import net.minecraft.resources.Identifier;
+
+/**
+ * Grove Sprite stump layer, ported from {@code LayerGroveSpriteStump}. Draws the stump variant of
+ * the model tinted with the entity's log-top color.
+ *
+ * @author Daveyx0
+ */
+public class LayerGroveSpriteStump extends RenderLayer<LivingEntityRenderState, ModelGroveSprite> {
+
+    private static final Identifier GROVESTUMP_TEXTURES = PMReference.id("textures/entity/grovesprite/grovestump.png");
+
+    private final ModelGroveSprite model;
+
+    public LayerGroveSpriteStump(RenderLayerParent<LivingEntityRenderState, ModelGroveSprite> parent, EntityModelSet modelSet) {
+        super(parent);
+        this.model = new ModelGroveSprite(modelSet.bakeLayer(PMModelLayers.GROVE_SPRITE));
+        this.model.setVariant(false);
+    }
+
+    @Override
+    public void submit(PoseStack pose, SubmitNodeCollector collector, int packedLight, LivingEntityRenderState state,
+            float yRot, float xRot) {
+        GroveSprite entity = (GroveSprite) PMRenderStateData.get(state);
+        float[] rgb = entity.getLogTopRGB();
+        int tint = 0xFF000000 | ((int) rgb[0] << 16) | ((int) rgb[1] << 8) | (int) rgb[2];
+
+        this.model.setupAnim(state);
+        collector.order(1).submitModel(this.model, state, pose, RenderTypes.entityCutout(GROVESTUMP_TEXTURES),
+                packedLight, LivingEntityRenderer.getOverlayCoords(state, 0.0F), tint, null, state.outlineColor);
+    }
+}

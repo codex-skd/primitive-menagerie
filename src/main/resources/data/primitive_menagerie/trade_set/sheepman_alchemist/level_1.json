@@ -1,0 +1,8 @@
+{
+  "amount": 2,
+  "allow_duplicates": false,
+  "trades": [
+    "primitive_menagerie:sheepman_alchemist/1/trade_1",
+    "primitive_menagerie:sheepman_alchemist/1/trade_2"
+  ]
+}
